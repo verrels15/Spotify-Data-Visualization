@@ -1,0 +1,68 @@
+<!-- Description: Main HTML file for the Spotify Music Analytics Dashboard.
+ This HTML file is the body and helps shape the UI -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spotify Music Analytics Dashboard</title>
+  
+  <!-- D3.js -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/static/styles.css"/>
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Header with Title & Controls -->
+    <header class="dashboard-header">
+      <!-- Left Logo -->
+      <img src="/static/icons8-spotify-100.png" alt="Spotify Logo Left" class="dashboard-logo left-logo">
+      
+      <!-- Title -->
+      <h1>Spotify Music Analytics Dashboard</h1>
+
+      <!-- Right Logo -->
+      <img src="/static/icons8-spotify-100.png" alt="Spotify Logo Right" class="dashboard-logo right-logo">
+    </header>
+
+    <!-- Loading Indicator -->
+    <div id="loading-message" class="loading-indicator">
+      <div class="spinner"></div>
+      Loading...
+    </div>
+
+    <!-- Single-row container for all visualizations -->
+    <main class="visualization-row">
+      <section class="visualization-card">
+        <h2>Spotify Streams vs Playlist Reach</h2>
+        <div id="scatterPlot"></div>
+      </section>
+
+      <section class="visualization-card">
+        <h2>Top 10 Artists by Streams</h2>
+        <div id="topArtists"></div>
+      </section>
+
+      <section class="visualization-card">
+        <h2>Platform Comparison</h2>
+        <div class="viz-controls">
+          <select id="metric-select">
+            <option value="total">Total Streams</option>
+            <option value="average">Average Streams</option>
+            <option value="median">Median Streams</option>
+          </select>
+        </div>
+        <div id="platform-comparison-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Custom JS -->
+  <script src="/static/app.js"></script>
+</body>
+</html>
